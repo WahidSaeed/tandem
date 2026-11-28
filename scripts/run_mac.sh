@@ -26,5 +26,5 @@ for port in 8002 8001; do
 done
 echo "whisper + llama ready (logs: /tmp/lt-whisper.log, /tmp/lt-llama.log)"
 
-export ASR_BACKEND=whispercpp TTS_BACKEND=piper MT_BASE_URL=http://127.0.0.1:8001/v1 MT_MODEL=base
-cd server && ../.venv-mac/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+export ASR_BACKEND=whispercpp TTS_BACKEND="${TTS_BACKEND:-phonon}" MT_BASE_URL=http://127.0.0.1:8001/v1 MT_MODEL=base
+cd server && ../.venv-mac/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8000
