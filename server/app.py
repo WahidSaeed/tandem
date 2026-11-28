@@ -22,6 +22,7 @@ class Models:
     asr: object
     mt: object
     tts: object | None
+    metrics: object | None = None
 
 
 def load_models() -> Models:
@@ -47,8 +48,15 @@ def load_models() -> Models:
             from pipeline.tts import TTSEngine
             tts = TTSEngine(settings)
     warm_up(asr, mt, tts)
+    metrics = None
+    try:
+        from pipeline.metrics import Metrics
+        metrics = Metrics(settings.mt_model, settings.tts_backend if tts else "none")
+        log.info("metrics: ClickHouse (chDB) ready")
+    except Exception as e:  # metrics are optional
+        log.warning("metrics disabled: %s", e)
     log.info("models ready (MT -> %s @ %s)", settings.mt_model, settings.mt_base_url)
-    return Models(asr, mt, tts)
+    return Models(asr, mt, tts, metrics)
 
 
 def warm_up(asr, mt, tts):
@@ -78,6 +86,14 @@ app = FastAPI(lifespan=lifespan)
 @app.get("/health")
 def health():
     return {"ok": True, "mt_model": settings.mt_model, "tts": settings.tts_enabled}
+
+
+@app.get("/api/metrics")
+async def metrics():
+    m = app.state.models.metrics
+    if m is None:
+        return {"enabled": False}
+    return {"enabled": True, **await asyncio.to_thread(m.summary)}
 
 
 @app.websocket("/ws")

@@ -6,3 +6,4 @@ distil/runs/
 distil/upload*/
 voices/
 .DS_Store
+data/

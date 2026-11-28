@@ -8,6 +8,7 @@ previous one is still being spoken:
 import asyncio
 import logging
 import time
+import uuid
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -36,6 +37,7 @@ class Utterance:
 class Session:
     def __init__(self, models, send_json, send_audio):
         self.m = models
+        self.id = uuid.uuid4().hex[:8]
         self.send_json = send_json
         self.send_audio = send_audio
         self.seg = Segmenter(settings)
@@ -111,14 +113,26 @@ class Session:
         mt_ms = ms_since(t0)
         if out == WAIT:
             await self.send_json({"type": "wait", "lang": src, "pending": u.pending, "mt_ms": mt_ms})
+            self._record(src, tgt, final, True, asr_ms, mt_ms, 0, u.pending, "")
             return
+        source_text = u.pending
         u.said.append(u.pending)
         u.pending = ""
         if not out:
             return
         u.translated.append(out)
         await self.send_json({"type": "mt", "src": src, "tgt": tgt, "text": out, "mt_ms": mt_ms})
-        await self.speech.put((out, tgt, src, t_end, asr_ms, mt_ms))
+        await self.speech.put((out, tgt, src, t_end, asr_ms, mt_ms, final, source_text))
+
+    def _record(self, src, tgt, final, waited, asr_ms, mt_ms, lag_ms, source_text, translation):
+        if self.m.metrics is None:
+            return
+        try:
+            self.m.metrics.record(self.id, src, tgt, final=final, waited=waited, asr_ms=asr_ms,
+                                  mt_ms=mt_ms, lag_ms=lag_ms, source_text=source_text,
+                                  translation=translation)
+        except Exception as e:
+            log.warning("metrics: %s", e)
 
     async def _maybe_enroll(self, lang: str, audio: np.ndarray):
         if self.m.tts is None or not getattr(self.m.tts, "supports_cloning", True) or lang in self.voices:
@@ -137,10 +151,11 @@ class Session:
     async def _speak_loop(self):
         loop = asyncio.get_running_loop()
         while True:
-            text, lang, speaker, t_end, asr_ms, mt_ms = await self.speech.get()
+            text, lang, speaker, t_end, asr_ms, mt_ms, final, source_text = await self.speech.get()
             if self.m.tts is None:
-                await self.send_json({"type": "metrics", "asr_ms": asr_ms, "mt_ms": mt_ms,
-                                      "lag_ms": ms_since(t_end) + settings.clause_silence_ms})
+                lag = ms_since(t_end) + settings.clause_silence_ms
+                await self.send_json({"type": "metrics", "asr_ms": asr_ms, "mt_ms": mt_ms, "lag_ms": lag})
+                self._record(speaker, lang, final, False, asr_ms, mt_ms, lag, source_text, text)
                 continue
             q: asyncio.Queue = asyncio.Queue()
             voice = self.voices.get(speaker)
@@ -164,7 +179,8 @@ class Session:
                 if first:
                     first = False
                     # lag = time from the speaker pausing to the first translated audio
-                    await self.send_json({"type": "metrics", "asr_ms": asr_ms, "mt_ms": mt_ms,
-                                          "lag_ms": ms_since(t_end) + settings.clause_silence_ms})
+                    lag = ms_since(t_end) + settings.clause_silence_ms
+                    await self.send_json({"type": "metrics", "asr_ms": asr_ms, "mt_ms": mt_ms, "lag_ms": lag})
+                    self._record(speaker, lang, final, False, asr_ms, mt_ms, lag, source_text, text)
                 await self.send_audio(to_int16(item))
             await fut
