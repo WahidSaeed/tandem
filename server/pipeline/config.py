@@ -34,6 +34,7 @@ class Settings:
     tts_device: str = _env("TTS_DEVICE", "cuda")
     tts_stream_chunk: int = int(_env("TTS_STREAM_CHUNK", "20"))
     enroll_seconds: float = float(_env("ENROLL_SECONDS", "8"))
+    owner_lang: str = _env("OWNER_LANG", "en")  # language the phone owner speaks
 
     # Segmentation (the latency knobs)
     vad_threshold: float = float(_env("VAD_THRESHOLD", "0.5"))

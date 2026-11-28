@@ -44,16 +44,38 @@ class Session:
         self.events: asyncio.Queue = asyncio.Queue()
         self.speech: asyncio.Queue = asyncio.Queue()
         self.utt: Utterance | None = None
-        self.voices: dict = {}  # source lang -> cloned voice of the person speaking it
+        # source lang -> cloned voice of the person speaking it. Lives only in this session's
+        # memory: a guest's voice is gone on reset or disconnect. Only the owner's is saved.
+        self.voices: dict = {}
+        self.owner_lang = settings.owner_lang
         self.enroll_buf = {lang: [] for lang in settings.languages}
         self._preload_voices()
 
     def _preload_voices(self):
-        """Voices cloned before the demo (Phonon voice files) make it fully offline."""
-        get = getattr(self.m.tts, "preloaded_voice", None)
-        for lang in settings.languages:
-            if get and (v := get(lang)):
-                self.voices[lang] = v
+        """The owner's saved voice (or voice files preloaded for a demo)."""
+        tts = self.m.tts
+        if (get := getattr(tts, "owner_voice", None)) and (v := get(self.owner_lang)):
+            self.voices[self.owner_lang] = v
+        if get := getattr(tts, "preloaded_voice", None):
+            for lang in settings.languages:
+                if lang not in self.voices and (v := get(lang)):
+                    self.voices[lang] = v
+
+    async def set_owner(self, lang: str):
+        if lang in settings.languages and lang != self.owner_lang:
+            self.owner_lang = lang
+            self.voices.clear()
+            self.enroll_buf = {l: [] for l in settings.languages}
+            self._preload_voices()
+        await self.send_json({"type": "owner", "lang": self.owner_lang,
+                              "saved": self.owner_lang in self.voices})
+
+    async def forget_owner(self):
+        if forget := getattr(self.m.tts, "forget_owner", None):
+            await asyncio.to_thread(forget)
+        self.voices.pop(self.owner_lang, None)
+        self.enroll_buf[self.owner_lang] = []
+        await self.send_json({"type": "owner", "lang": self.owner_lang, "saved": False})
 
     # ---- input ---------------------------------------------------------
     async def on_audio(self, pcm: np.ndarray):
@@ -142,10 +164,12 @@ class Session:
         if sum(len(a) for a in buf) / 16000 >= settings.enroll_seconds:
             sample = np.concatenate(buf)
             self.enroll_buf[lang] = []
-            voice = await asyncio.to_thread(self.m.tts.make_voice, sample, lang)
+            owner = lang == self.owner_lang
+            voice = await asyncio.to_thread(self.m.tts.make_voice, sample, lang, owner)
+            del sample, buf  # raw audio of the speaker is not kept
             self.voices[lang] = voice
             if voice is not None:
-                await self.send_json({"type": "enrolled", "lang": lang})
+                await self.send_json({"type": "enrolled", "lang": lang, "owner": owner, "saved": owner})
 
     # ---- TTS -----------------------------------------------------------
     async def _speak_loop(self):

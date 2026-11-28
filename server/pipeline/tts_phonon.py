@@ -69,7 +69,7 @@ class PhononTTS:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read()
 
-    def make_voice(self, audio_16k: np.ndarray, lang: str = "en") -> str | None:
+    def make_voice(self, audio_16k: np.ndarray, lang: str = "en", persist: bool = False) -> str | None:
         if not self.key:
             log.warning("no GRADIUM_API_KEY: using the built-in voice")
             return None
@@ -91,10 +91,14 @@ class PhononTTS:
                     break
                 time.sleep(1)
             blob = self._request("GET", f"{API}/voices/embeddings/{uid}/default/blob?as_safetensors=1")
-            path = VOICE_DIR / f"{name}.safetensors"
+            # only the phone owner's voice is kept; a guest's file is deleted once loaded
+            path = VOICE_DIR / (f"owner-{lang}.safetensors" if persist else f"{name}.safetensors")
             path.write_bytes(blob)
-            log.info("cloned %s voice -> %s", lang, path)
-            return self._register(path)
+            try:
+                return self._register(path)
+            finally:
+                if not persist:
+                    path.unlink(missing_ok=True)
         except Exception as e:  # offline, quota, ...: keep talking with the built-in voice
             log.warning("voice cloning failed (%s): using the built-in voice", e)
             return None

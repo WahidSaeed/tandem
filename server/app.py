@@ -56,6 +56,9 @@ def load_models() -> Models:
         if settings.tts_backend == "piper":
             from pipeline.tts_piper import PiperTTS
             tts = PiperTTS(settings)
+        elif settings.tts_backend == "pocket":
+            from pipeline.tts_pocket import PocketTTS
+            tts = PocketTTS(settings)
         elif settings.tts_backend == "phonon":
             from pipeline.tts_phonon import PhononTTS
             tts = PhononTTS(settings)
@@ -143,8 +146,13 @@ async def ws(websocket: WebSocket):
                     ctrl = json.loads(text[:1024])
                 except ValueError:
                     continue
-                if isinstance(ctrl, dict) and ctrl.get("type") == "reset":
+                kind = ctrl.get("type") if isinstance(ctrl, dict) else None
+                if kind == "reset":
                     await session.reset()
+                elif kind == "owner":            # {"type":"owner","lang":"de"}
+                    await session.set_owner(str(ctrl.get("lang", "")))
+                elif kind == "forget_owner":     # delete the owner's saved voice
+                    await session.forget_owner()
     except WebSocketDisconnect:
         pass
     finally:

@@ -22,7 +22,7 @@ class PiperTTS:
     def __init__(self, s):
         self.voices = {"de": PiperVoice.load(s.piper_de), "en": PiperVoice.load(s.piper_en)}
 
-    def make_voice(self, audio_16k: np.ndarray, lang: str = "en"):
+    def make_voice(self, audio_16k: np.ndarray, lang: str = "en", persist: bool = False):
         return None
 
     def stream(self, text: str, lang: str, voice=None):

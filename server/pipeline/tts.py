@@ -37,7 +37,7 @@ class TTSEngine:
         except Exception:
             return None
 
-    def make_voice(self, audio_16k: np.ndarray, lang: str = "en") -> Voice:
+    def make_voice(self, audio_16k: np.ndarray, lang: str = "en", persist: bool = False) -> Voice:
         """Clone a voice from ~6–15 s of the speaker's own speech."""
         with tempfile.NamedTemporaryFile(suffix=".wav") as f:
             sf.write(f.name, audio_16k, 16000)
