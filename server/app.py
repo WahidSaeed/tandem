@@ -1,4 +1,18 @@
 """Run: uvicorn app:app --host 0.0.0.0 --port 8000   (from the server/ folder)"""
+import os
+
+# Aikido Zen (open source runtime protection) must start before any other import so it can
+# wrap the libraries it guards (path traversal, shell/SQL injection, SSRF). It runs locally and
+# offline; AIKIDO_BLOCK=true blocks attacks instead of only detecting them, and an optional
+# AIKIDO_TOKEN reports them to an Aikido dashboard. Disable with AIKIDO_DISABLE=true.
+try:
+    import aikido_zen
+    os.environ.setdefault("AIKIDO_BLOCK", "true")
+    aikido_zen.protect()
+    ZEN = True
+except ImportError:
+    ZEN = False
+
 import asyncio
 import json
 import logging
@@ -15,6 +29,7 @@ from pipeline.config import settings
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("app")
 CLIENT_DIR = Path(__file__).resolve().parent.parent / "client"
+MAX_FRAME_BYTES = 64 * 1024
 
 
 @dataclass
@@ -81,11 +96,21 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+if ZEN:
+    from aikido_zen.errors import AikidoException
+    from aikido_zen.middleware import AikidoFastAPIMiddleware
+    from fastapi.responses import PlainTextResponse
+    app.add_middleware(AikidoFastAPIMiddleware)
+
+    @app.exception_handler(AikidoException)
+    async def blocked(request, exc):
+        log.warning("Aikido Zen blocked %s %s: %s", request.method, request.url.path, exc)
+        return PlainTextResponse("Blocked by Aikido Zen", status_code=403)
 
 
 @app.get("/health")
 def health():
-    return {"ok": True, "mt_model": settings.mt_model, "tts": settings.tts_enabled}
+    return {"ok": True, "mt_model": settings.mt_model, "tts": settings.tts_enabled, "aikido_zen": ZEN}
 
 
 @app.get("/api/metrics")
@@ -107,11 +132,18 @@ async def ws(websocket: WebSocket):
             msg = await websocket.receive()
             if msg["type"] == "websocket.disconnect":
                 break
-            if msg.get("bytes"):
-                pcm = np.frombuffer(msg["bytes"], dtype=np.int16).astype(np.float32) / 32768.0
+            if data := msg.get("bytes"):
+                # the client sends 32 ms frames (1 KB); anything far larger is not ours
+                if len(data) > MAX_FRAME_BYTES or len(data) % 2:
+                    continue
+                pcm = np.frombuffer(data, dtype=np.int16).astype(np.float32) / 32768.0
                 await session.on_audio(pcm)
-            elif msg.get("text"):
-                if json.loads(msg["text"]).get("type") == "reset":
+            elif text := msg.get("text"):
+                try:
+                    ctrl = json.loads(text[:1024])
+                except ValueError:
+                    continue
+                if isinstance(ctrl, dict) and ctrl.get("type") == "reset":
                     await session.reset()
     except WebSocketDisconnect:
         pass
