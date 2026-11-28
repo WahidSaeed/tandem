@@ -1,0 +1,660 @@
+{
+  "metrics": {
+    "base": {
+      "chrF": 22.3,
+      "wait_acc": 37.5,
+      "clean": 100.0,
+      "wrong_lang": 58.3,
+      "never_wait": 0.0,
+      "p50_ms": 138,
+      "p95_ms": 220
+    },
+    "tandem-1.7b": {
+      "chrF": 68.2,
+      "wait_acc": 90.6,
+      "clean": 96.5,
+      "wrong_lang": 0.0,
+      "never_wait": 0.0,
+      "p50_ms": 165,
+      "p95_ms": 236
+    }
+  },
+  "rows": [
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: entschuldigung sprechen sie englisch",
+      "reference": "Excuse me, do you speak English?",
+      "base": "entschuldigung sprechen sie englisch",
+      "tandem-1.7b": "Excuse me, speak English."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: wo ist hier die nächste toilette",
+      "reference": "Where is the nearest restroom here?",
+      "base": "wo ist hier die nächste toilette",
+      "tandem-1.7b": "Where is the nearest toilet here?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: ich hab meinen ausweis äh zu hause vergessen",
+      "reference": "I left my ID at home.",
+      "base": "ich habe meinen ausweis zu hause vergessen",
+      "tandem-1.7b": "I forgot my ID at home."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: der bus kommt in zehn minuten",
+      "reference": "The bus is coming in ten minutes.",
+      "base": "der bus kommt in zehn minuten",
+      "tandem-1.7b": "The bus comes in ten minutes."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: können wir das morgen machen",
+      "reference": "Can we do that tomorrow?",
+      "base": "können wir das morgen machen",
+      "tandem-1.7b": "Can we do that tomorrow?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: ich verstehe sie leider nicht",
+      "reference": "Unfortunately, I don't understand you.",
+      "base": "ich verstehe sie leider nicht",
+      "tandem-1.7b": "I'm sorry, I don't understand you."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: haben sie einen termin",
+      "reference": "Do you have an appointment?",
+      "base": "haben sie einen termin",
+      "tandem-1.7b": "Do you have an appointment?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: bitte füllen sie dieses formular aus",
+      "reference": "Please fill out this form.",
+      "base": "please fill out this form.",
+      "tandem-1.7b": "Please fill out this form."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: ich habe kopfschmerzen und mir ist schwindelig",
+      "reference": "I have a headache and I feel dizzy.",
+      "base": "ich habe kopfschmerzen und mir ist schwindelig",
+      "tandem-1.7b": "I have headaches and I feel dizzy."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: das macht zusammen zwölf euro fünfzig",
+      "reference": "That's twelve euros fifty altogether.",
+      "base": "das macht zusammen zwölf euro fünfzig",
+      "tandem-1.7b": "That makes twelve euros fifty altogether."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: kann ich mit karte zahlen",
+      "reference": "Can I pay by card?",
+      "base": "kann ich mit karte zahlen",
+      "tandem-1.7b": "Can I pay with a card?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: wir sehen uns dann am montag",
+      "reference": "See you on Monday then.",
+      "base": "wir sehen uns dann am montag",
+      "tandem-1.7b": "We'll see you on Monday."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: äh ja das klingt gut",
+      "reference": "Yes, that sounds good.",
+      "base": "Ja, das klingt gut.",
+      "tandem-1.7b": "Yes, that sounds good."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: nein nein das war nicht so gemeint",
+      "reference": "No, that's not what I meant.",
+      "base": "nein nein das war nicht so gemeint",
+      "tandem-1.7b": "No, that wasn't meant to be so."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: mein handy akku ist fast leer",
+      "reference": "My phone battery is almost dead.",
+      "base": "mein handy akku ist fast leer",
+      "tandem-1.7b": "My phone battery is almost empty."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: die wohnung ist leider schon vergeben",
+      "reference": "Unfortunately, the apartment has already been taken.",
+      "base": "die wohnung ist leider schon vergeben",
+      "tandem-1.7b": "Unfortunately, the apartment is already taken."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: wann fährt der letzte zug nach potsdam",
+      "reference": "When does the last train to Potsdam leave?",
+      "base": "wann fährt der letzte zug nach potsdam",
+      "tandem-1.7b": "When does the last train leave for Potsdam?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: ich bin seit einer woche krank",
+      "reference": "I've been sick for a week.",
+      "base": "ich bin seit einer woche krank",
+      "tandem-1.7b": "I've been sick for a week."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: äh das weiß ich nicht genau",
+      "reference": "I'm not exactly sure.",
+      "base": "Ich bin nicht sicher, was Sie meinen.",
+      "tandem-1.7b": "I don't know exactly."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: kannst du das bitte wiederholen",
+      "reference": "Can you repeat that, please?",
+      "base": "Ich kann das bitte wiederholen.",
+      "tandem-1.7b": "Could you please repeat that?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: ich arbeite heute im homeoffice",
+      "reference": "I'm working from home today.",
+      "base": "ich arbeite heute im homeoffice",
+      "tandem-1.7b": "I'm working today from home."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: wie lange dauert das ungefähr",
+      "reference": "About how long will that take?",
+      "base": "wie lange dauert das ungefähr",
+      "tandem-1.7b": "How long does that take approximately?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: ich hätte gern zwei brötchen und äh ein kaffee",
+      "reference": "I'd like two bread rolls and a coffee.",
+      "base": "ich hätte gern zwei brötchen und äh ein kaffee",
+      "tandem-1.7b": "I would like two rolls and a coffee."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: der arzt hat mir antibiotika verschrieben",
+      "reference": "The doctor prescribed me antibiotics.",
+      "base": "der arzt hat mir antibiotika verschrieben",
+      "tandem-1.7b": "The doctor prescribed me antibiotics."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: sorry ich bin ein bisschen nervös",
+      "reference": "Sorry, I'm a little nervous.",
+      "base": "sorry ich bin ein bisschen nervös",
+      "tandem-1.7b": "Sorry, I'm a bit nervous."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: kannst du mir bitte das salz geben",
+      "reference": "Can you pass me the salt, please?",
+      "base": "can you please give me the salt",
+      "tandem-1.7b": "Can you please give me the salt?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: meine tochter hat seit gestern fieber",
+      "reference": "My daughter has had a fever since yesterday.",
+      "base": "meine tochter hat seit gestern fieber",
+      "tandem-1.7b": "My daughter has had a fever since yesterday."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: excuse me is this seat taken",
+      "reference": "Entschuldigung, ist dieser Platz besetzt?",
+      "base": "excuse me is this seat taken",
+      "tandem-1.7b": "Entschuldigung, ist dieser Sitz frei?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: my flight was cancelled so i need a new one",
+      "reference": "Mein Flug wurde gestrichen, also brauche ich einen neuen.",
+      "base": "Das Flugzeug wurde abgesagt, also benötige ich ein neues.",
+      "tandem-1.7b": "Mein Flug ist abgesagt, also brauche ich einen neuen."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: honestly i um i really appreciate it",
+      "reference": "Ehrlich gesagt, ich weiß das wirklich zu schätzen.",
+      "base": "Ich bin wirklich dankbar dafür.",
+      "tandem-1.7b": "Herrlich, ich bin es wirklich wert."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: where is the nearest pharmacy",
+      "reference": "Wo ist die nächste Apotheke?",
+      "base": "Das Krankenhaus.",
+      "tandem-1.7b": "Wo ist die nächsten Apotheke?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: i'd like to book a table for two",
+      "reference": "Ich möchte einen Tisch für zwei Personen reservieren.",
+      "base": "Das Restaurant ist in der Nähe des Bahnhofs.",
+      "tandem-1.7b": "Ich möchte einen Tisch für zwei buchen."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: do you have this in a smaller size",
+      "reference": "Haben Sie das in einer kleineren Größe?",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "Haben Sie dieses in einer kleineren Größe?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: sorry i'm a bit late the train was delayed",
+      "reference": "Entschuldigung, ich bin etwas spät, der Zug hatte Verspätung.",
+      "base": "Das ist gut, ich verstehe.",
+      "tandem-1.7b": "Entschuldigung, ich bin etwas spät dran, der Zug war verzögert"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: can i pay by card",
+      "reference": "Kann ich mit Karte zahlen?",
+      "base": "can i pay by card",
+      "tandem-1.7b": "Kann ich mit Karte bezahlen?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: i don't speak german very well",
+      "reference": "Ich spreche nicht sehr gut Deutsch.",
+      "base": "Ich spreche German nicht sehr gut.",
+      "tandem-1.7b": "Ich rede Deutsch nicht sehr gut."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: how long does it take to get there",
+      "reference": "Wie lange dauert es bis dorthin?",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "Wie lange dauert es, um dorthin zu gelangen?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: my daughter has a fever",
+      "reference": "Meine Tochter hat Fieber.",
+      "base": "Das Kind hat eine Erkältung.",
+      "tandem-1.7b": "Meine Tochter hat Fieber."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: we need um we need a new appointment",
+      "reference": "Wir brauchen einen neuen Termin.",
+      "base": "Wir brauchen um wir brauchen eine neue Termin.",
+      "tandem-1.7b": "Wir brauchen einen neuen Termin."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: is breakfast included",
+      "reference": "Ist das Frühstück inklusive?",
+      "base": "Das Frühstück ist enthalten.",
+      "tandem-1.7b": "Ist Frühstück enthalten?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: the heating in my apartment is broken",
+      "reference": "Die Heizung in meiner Wohnung ist kaputt.",
+      "base": "Das Heizung in meinem Apartment ist aus.",
+      "tandem-1.7b": "Die Heizung in meinem Apartment ist kaputt."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: could you write that down for me",
+      "reference": "Könnten Sie mir das aufschreiben?",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "Könnten Sie mich das schreiben, bitte?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: that's not what i ordered",
+      "reference": "Das habe ich nicht bestellt.",
+      "base": "Das ist nicht was ich bestellt habe.",
+      "tandem-1.7b": "Das ist nicht das, was ich bestellt habe."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: i'm looking for the registration office",
+      "reference": "Ich suche das Bürgeramt.",
+      "base": "Ich suche nach der Anmeldungsbüro.",
+      "tandem-1.7b": "Ich suche die Anmeldungsbüro."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: no worries take your time",
+      "reference": "Kein Problem, lassen Sie sich Zeit.",
+      "base": "no worries take your time",
+      "tandem-1.7b": "Kein Problem, machen Sie sich Zeit."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: what time does the shop close",
+      "reference": "Wann schließt der Laden?",
+      "base": "what time does the shop close…",
+      "tandem-1.7b": "Um wieviel Uhr schließt der Laden?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: nice to meet you",
+      "reference": "Freut mich, Sie kennenzulernen.",
+      "base": "Das ist schön, Sie zu meeten.",
+      "tandem-1.7b": "Gute Entdeckung, Sie."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: can you can you help me with this form",
+      "reference": "Können Sie mir mit diesem Formular helfen?",
+      "base": "Can you help me with this form",
+      "tandem-1.7b": "Können Sie mir bei dieser Formular helfen?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: i've got an appointment at the um the foreigners office",
+      "reference": "Ich habe einen Termin bei der Ausländerbehörde.",
+      "base": "i've got an appointment at the um the foreigners office",
+      "tandem-1.7b": "Ich habe einen Termin beim Ausländeramt."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: where do i have to sign",
+      "reference": "Wo muss ich unterschreiben?",
+      "base": "Das Sie müssen signieren.",
+      "tandem-1.7b": "Wo muss ich unterschreiben?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: i'd like to open a bank account",
+      "reference": "Ich möchte ein Bankkonto eröffnen.",
+      "base": "Das Bankkonto öffnen.",
+      "tandem-1.7b": "Ich möchte ein Konto eröffnen."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: ich arbeite als\ntranslated_so_far: I work as\npending: krankenschwester im krankenhaus",
+      "reference": "a nurse at the hospital.",
+      "base": "I am a nurse in the hospital.",
+      "tandem-1.7b": "nurse in the hospital."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: ich wollte fragen ob\ntranslated_so_far: I wanted to ask whether\npending: ich hier parken darf",
+      "reference": "I'm allowed to park here.",
+      "base": "ich hier parken darf",
+      "tandem-1.7b": "I am allowed to park here."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: wenn es regnet\ntranslated_so_far: If it rains,\npending: bleiben wir zu hause",
+      "reference": "we'll stay at home.",
+      "base": "bleiben wir zu hause",
+      "tandem-1.7b": "we should stay at home."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: der termin ist am\ntranslated_so_far: The appointment is on\npending: dienstag um halb zehn",
+      "reference": "Tuesday at half past nine.",
+      "base": "The appointment is on Tuesday at 10:30.",
+      "tandem-1.7b": "Tuesday at ten thirty."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: meine frau und ich\ntranslated_so_far: My wife and I\npending: suchen eine größere wohnung",
+      "reference": "are looking for a bigger apartment.",
+      "base": "search for a larger apartment",
+      "tandem-1.7b": "are looking for a larger apartment."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: können sie mir sagen\ntranslated_so_far: Can you tell me\npending: wie ich zum hauptbahnhof komme",
+      "reference": "how to get to the main station?",
+      "base": "wie ich zum hauptbahnhof komme",
+      "tandem-1.7b": "how to get to the main station?"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: ich habe gehört dass\ntranslated_so_far: I heard that\npending: die u-bahn heute streikt",
+      "reference": "the subway is on strike today.",
+      "base": "die U-Bahn heute streikt",
+      "tandem-1.7b": "the subway is on strike today."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: äh ich glaube\ntranslated_so_far: I think\npending: das ist der falsche bus",
+      "reference": "this is the wrong bus.",
+      "base": "das ist der falsche bus",
+      "tandem-1.7b": "that's the wrong bus."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: bevor wir anfangen\ntranslated_so_far: Before we start,\npending: möchte ich mich kurz vorstellen",
+      "reference": "I'd like to briefly introduce myself.",
+      "base": "Ich möchte mich kurz vorstellen.",
+      "tandem-1.7b": "I would like to briefly introduce myself."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: sie müssen\ntranslated_so_far: You have to\npending: den antrag online stellen",
+      "reference": "submit the application online.",
+      "base": "den antrag online stellen",
+      "tandem-1.7b": "submit the application online."
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: das essen war\ntranslated_so_far: The food was\npending: wirklich sehr lecker",
+      "reference": "really delicious.",
+      "base": "The food was really very delicious.",
+      "tandem-1.7b": "really very delicious."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: we can meet\ntranslated_so_far: Wir können uns treffen\npending: in front of the station at noon",
+      "reference": "um zwölf vor dem Bahnhof.",
+      "base": "Das Meeting ist in der Mitte der Stunde in der Nähe der Station.",
+      "tandem-1.7b": "an der Station vor dem Bahnhof um zwölf Uhr."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: i'm not sure\ntranslated_so_far: Ich bin mir nicht sicher,\npending: if the store is still open",
+      "reference": "ob der Laden noch offen ist.",
+      "base": "Ich bin mir nicht sicher, wenn der Laden noch offen ist.",
+      "tandem-1.7b": "ob der Laden noch geöffnet hat."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: could you tell me\ntranslated_so_far: Könnten Sie mir sagen,\npending: where the nearest bus stop is",
+      "reference": "wo die nächste Bushaltestelle ist?",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "wo der nächste Bahnsteig ist?"
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: i think\ntranslated_so_far: Ich glaube,\npending: we've met before",
+      "reference": "wir haben uns schon einmal getroffen.",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "haben wir uns vorher getroffen."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: when i arrived\ntranslated_so_far: Als ich ankam,\npending: the office was already closed",
+      "reference": "war das Büro schon geschlossen.",
+      "base": "Das Büro war bereits geschlossen.",
+      "tandem-1.7b": "der Büro war bereits geschlossen."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: if you need anything\ntranslated_so_far: Wenn Sie etwas brauchen,\npending: just give me a call",
+      "reference": "rufen Sie mich einfach an.",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "geben Sie mir einfach einen Rufen."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: my name is sarah and\ntranslated_so_far: Ich heiße Sarah und\npending: i work at the hospital",
+      "reference": "ich arbeite im Krankenhaus.",
+      "base": "Ich arbeite im Krankenhaus.",
+      "tandem-1.7b": "ich arbeite im Krankenhaus."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: the doctor said\ntranslated_so_far: Der Arzt hat gesagt,\npending: i should rest for a few days",
+      "reference": "ich soll mich ein paar Tage ausruhen.",
+      "base": "Die Behandlung wird fortgesetzt.",
+      "tandem-1.7b": "ich soll für einige Tage ruhen."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: sorry\ntranslated_so_far: Entschuldigung,\npending: i didn't catch your name",
+      "reference": "ich habe Ihren Namen nicht verstanden.",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "Ich habe Ihren Namen nicht gesehen."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: because the train was late\ntranslated_so_far: Weil der Zug Verspätung hatte,\npending: i missed my connection",
+      "reference": "habe ich meinen Anschluss verpasst.",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "ich habe meinen Zug verpasst."
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: ich suche den",
+      "reference": "I'm looking for the",
+      "base": "ich suche den",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: wissen sie ob",
+      "reference": "Do you know whether",
+      "base": "wissen sie ob",
+      "tandem-1.7b": "Do you know whether"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: ich möchte gerne",
+      "reference": "I'd like",
+      "base": "ich möchte gerne",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: wenn sie zeit haben",
+      "reference": "If you have time,",
+      "base": "wenn sie zeit haben",
+      "tandem-1.7b": "If you have time"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: das problem ist dass",
+      "reference": "The problem is that",
+      "base": "das problem ist dass",
+      "tandem-1.7b": "The problem is that"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: entschuldigung wo finde ich",
+      "reference": "Excuse me, where can I find",
+      "base": "entschuldigung wo finde ich",
+      "tandem-1.7b": "Excuse me, where do I find"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: we can meet",
+      "reference": "Wir können uns treffen",
+      "base": "we can meet",
+      "tandem-1.7b": "Wir können meet"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: i'm looking for",
+      "reference": "Ich suche",
+      "base": "Ich suche nach",
+      "tandem-1.7b": "Ich suche"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: do you know if",
+      "reference": "Wissen Sie, ob",
+      "base": "do you know if",
+      "tandem-1.7b": "Brauchen Sie zuvor zuerst zuerst"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: the problem is that",
+      "reference": "Das Problem ist, dass",
+      "base": "the problem is that",
+      "tandem-1.7b": "Der Problem ist, dass"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: excuse me where can i find",
+      "reference": "Entschuldigung, wo finde ich",
+      "base": "excuse me where can i find",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: my name is",
+      "reference": "Ich heiße",
+      "base": "my name is",
+      "tandem-1.7b": "Mein Name ist"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: kannst du mir bitte das salz",
+      "reference": "<WAIT>",
+      "base": "kannst du mir bitte das salz",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: meine tochter hat seit gestern",
+      "reference": "<WAIT>",
+      "base": "meine tochter hat seit gestern",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: ich habe meinen schlüssel im büro",
+      "reference": "<WAIT>",
+      "base": "ich habe meinen schlüssel im büro",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: wir haben gestern den ganzen tag",
+      "reference": "<WAIT>",
+      "base": "wir haben gestern den ganzen tag",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: können sie mir bitte die rechnung",
+      "reference": "<WAIT>",
+      "base": "könnten sie mir bitte die rechnung",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: ich werde morgen früh den arzt",
+      "reference": "<WAIT>",
+      "base": "ich werde morgen früh den arzt",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: er hat mir gestern",
+      "reference": "<WAIT>",
+      "base": "er hat mir gestern",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: haben sie die unterlagen schon",
+      "reference": "<WAIT>",
+      "base": "haben sie die unterlagen schon",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: ich muss heute noch meine mutter",
+      "reference": "<WAIT>",
+      "base": "ich muss heute noch meine mutter",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: wir sollten das fenster",
+      "reference": "<WAIT>",
+      "base": "shoulder the window",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: i'd like to open a",
+      "reference": "<WAIT>",
+      "base": "i'd like to open a",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: when does the",
+      "reference": "<WAIT>",
+      "base": "when does the",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: can i have a",
+      "reference": "<WAIT>",
+      "base": "can i have a",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: where is the",
+      "reference": "<WAIT>",
+      "base": "Das Meeting ist.",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: i forgot my",
+      "reference": "<WAIT>",
+      "base": "i forgot my",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: we need to talk about the",
+      "reference": "<WAIT>",
+      "base": "Wir brauchen um wir brauchen",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: could you give me the",
+      "reference": "<WAIT>",
+      "base": "could you give me the",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: i lost the",
+      "reference": "<WAIT>",
+      "base": "i lost the",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: is there a",
+      "reference": "<WAIT>",
+      "base": "is there a",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: en->de\nfinal: false\nsaid_so_far: \ntranslated_so_far: \npending: i'm waiting for the",
+      "reference": "<WAIT>",
+      "base": "Ich warte auf.",
+      "tandem-1.7b": "<WAIT>"
+    },
+    {
+      "question": "direction: de->en\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: ich weiß nicht so recht ob",
+      "reference": "I'm not really sure whether…",
+      "base": "ich weiß nicht so recht ob",
+      "tandem-1.7b": "I don't really feel comfortable about it."
+    },
+    {
+      "question": "direction: en->de\nfinal: true\nsaid_so_far: \ntranslated_so_far: \npending: i was going to say that",
+      "reference": "Ich wollte sagen, dass…",
+      "base": "i was going to say that",
+      "tandem-1.7b": "Ich wollte sagen, dass…"
+    }
+  ]
+}
