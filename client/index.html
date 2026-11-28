@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tandem</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top half faces the person across the table (rotated 180°). -->
+  <section class="panel flip" id="panel-en">
+    <header><span class="lang">English</span><span class="badge" id="voice-en">voice: default</span></header>
+    <div class="log" id="log-en"></div>
+  </section>
+
+  <div class="controls">
+    <button id="start">Start</button>
+    <button id="reset" disabled>Reset voices</button>
+    <label><input type="checkbox" id="halfduplex" checked> mute mic while speaking</label>
+    <span id="status">idle</span>
+    <span id="lag"></span>
+  </div>
+
+  <section class="panel" id="panel-de">
+    <header><span class="lang">Deutsch</span><span class="badge" id="voice-de">Stimme: Standard</span></header>
+    <div class="log" id="log-de"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

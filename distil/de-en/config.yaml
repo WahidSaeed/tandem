@@ -1,0 +1,34 @@
+base:
+  task: question-answering
+  student_model_name: Qwen3-1.7B
+  teacher_model_name: zai.glm-5.3-low-thinking
+  llm_num_parallel_requests: 32
+tuning:
+  num_train_epochs: 3            # free text: batch size and learning rate left at the defaults
+evaluation:
+  llm_as_a_judge_model_name: zai.glm-5.3-low-thinking
+synthgen:
+  train_generation_target: 1500
+  validation_instructions: >-
+    Work out the correct answer from the input yourself before reading the answer. Reject the example if the user message does not have exactly the five lines direction, final, said_so_far, translated_so_far and pending; if the answer translates anything other than `pending` or repeats `translated_so_far`; if it adds or drops a fact, is in the wrong language, or contains anything besides the translation; if `final` is true and the answer is <WAIT>; if `final` is false and the answer is <WAIT> although `pending` can be translated without guessing, or a translation although it needs words that have not been spoken yet; or if `translated_so_far` is not a correct translation of `said_so_far`.
+  mutators:
+    - name: chunk
+      values:
+        - "a complete short sentence with final true and empty said_so_far"
+        - "a continuation with final true, where said_so_far and translated_so_far hold the start of the same sentence"
+        - "a fragment with final false that can be translated as it stands, so the answer is its partial translation"
+        - "a fragment with final false that ends before a German clause-final verb, or before an English noun whose German article and gender are not known yet, so the answer is <WAIT>"
+        - "an unfinished thought with final true, which is translated and ends with an ellipsis"
+      target_distribution: [4, 3, 2, 3, 1]
+    - name: direction
+      values: ["German speech translated into English (direction de->en)", "English speech translated into German (direction en->de)"]
+      target_distribution: [1, 1]
+    - name: situation
+      values:
+        - "at a doctor's office or pharmacy"
+        - "at a government office such as the Bürgeramt or Ausländerbehörde"
+        - "on public transport, at a train station or asking for directions"
+        - "in a shop, café or restaurant"
+        - "looking for or renting an apartment"
+        - "at work, in a meeting or a job interview"
+        - "small talk with neighbours, friends or family"

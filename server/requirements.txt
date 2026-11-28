@@ -1,0 +1,13 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+numpy
+soundfile
+torch
+torchaudio
+silero-vad>=5.1
+faster-whisper>=1.1
+coqui-tts[codec]>=0.24
+transformers>=4.57,<5   # XTTS streaming breaks on transformers 5.x
+openai>=1.40
+sacrebleu>=2.4
+six

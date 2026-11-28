@@ -1,0 +1,8 @@
+__pycache__/
+.env.local
+.venv-mac/
+adapters/*/
+distil/runs/
+distil/upload*/
+voices/
+.DS_Store
