@@ -14,7 +14,7 @@ import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "server"))
-from pipeline.asr import ASR  # noqa: E402
+from pipeline.backends import build_asr, build_tts  # noqa: E402
 from pipeline.config import settings  # noqa: E402
 from pipeline.mt import MT  # noqa: E402
 from pipeline.prompt import WAIT  # noqa: E402
@@ -33,11 +33,8 @@ def load_16k(path):
 
 
 def main(path):
-    asr, mt, seg = ASR(settings), MT(settings), Segmenter(settings)
-    tts = None
-    if settings.tts_enabled:
-        from pipeline.tts import TTSEngine
-        tts = TTSEngine(settings)
+    asr, mt, seg = build_asr(settings), MT(settings), Segmenter(settings)
+    tts = build_tts(settings)
 
     audio = load_16k(path)
     # warm-up so the first chunk isn't penalised by CUDA init

@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import tempfile
+import threading
 import time
 import urllib.request
 import uuid
@@ -22,6 +23,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+from .backends import configure_offline_hub
 from .tts_piper import _resample  # 24 kHz output helper
 
 log = logging.getLogger("phonon")
@@ -40,13 +42,14 @@ def _load_env_key() -> str | None:
 
 
 class PhononTTS:
-    supports_cloning = True
-
     def __init__(self, s):
+        configure_offline_hub()
         import ptts
         model = os.environ.get("PHONON_MODEL", "hf://gradium/phonon-40m-multilingual")
         self.tts = {lang: ptts.TTS(model=model, lang=lang) for lang in s.languages}
+        self.lock = threading.Lock()
         self.key = _load_env_key()
+        self.supports_cloning = bool(self.key)
         self.preloaded: dict[str, str] = {}
         for item in filter(None, os.environ.get("PHONON_VOICES", "").split(",")):
             lang, path = item.split("=", 1)
@@ -55,12 +58,23 @@ class PhononTTS:
 
     def _register(self, path: Path) -> str:
         name = path.stem
-        for t in self.tts.values():
-            t.add_voice(name, str(path))
+        with self.lock:
+            for t in self.tts.values():
+                t.add_voice(name, str(path))
         return name
 
     def preloaded_voice(self, lang: str) -> str | None:
         return self.preloaded.get(lang)
+
+    def owner_voice(self, owner_lang: str) -> str | None:
+        """The owner's saved voice, for translations of what the owner says (or None)."""
+        p = VOICE_DIR / f"phonon-owner-{owner_lang}.safetensors"
+        return self._register(p) if p.exists() else None
+
+    def forget_owner(self):
+        for p in VOICE_DIR.glob("phonon-owner-*.safetensors"):
+            p.unlink()
+        log.info("owner voice deleted")
 
     # --- cloning via the Gradium API (needs network once per speaker) ---
     def _request(self, method, url, body=None, headers=None, timeout=60):
@@ -92,8 +106,10 @@ class PhononTTS:
                 time.sleep(1)
             blob = self._request("GET", f"{API}/voices/embeddings/{uid}/default/blob?as_safetensors=1")
             # only the phone owner's voice is kept; a guest's file is deleted once loaded
-            path = VOICE_DIR / (f"owner-{lang}.safetensors" if persist else f"{name}.safetensors")
+            path = VOICE_DIR / (f"phonon-owner-{lang}.safetensors" if persist else f"{name}.safetensors")
             path.write_bytes(blob)
+            if persist:
+                path.chmod(0o600)
             try:
                 return self._register(path)
             finally:
@@ -108,7 +124,8 @@ class PhononTTS:
         if not text.strip():
             return
         t = self.tts[lang]
-        for chunk in t.stream(text, voice=voice):
-            audio = np.asarray(getattr(chunk, "audio", chunk), dtype=np.float32).reshape(-1)
-            sr = getattr(chunk, "sample_rate", None) or getattr(t, "sample_rate", 24000)
-            yield _resample(audio, sr)
+        with self.lock:
+            for chunk in t.stream(text, voice=voice):
+                audio = np.asarray(getattr(chunk, "audio", chunk), dtype=np.float32).reshape(-1)
+                sr = getattr(chunk, "sample_rate", None) or getattr(t, "sample_rate", 24000)
+                yield _resample(audio, sr)

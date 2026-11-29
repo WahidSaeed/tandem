@@ -3,27 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tandem">
+<meta name="theme-color" content="#090d16">
 <title>Tandem</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Top half faces the person across the table (rotated 180°). -->
-  <section class="panel flip" id="panel-en">
-    <header><span class="lang">English</span><span class="badge" id="voice-en">voice: default</span></header>
-    <div class="log" id="log-en"></div>
+  <section class="panel slot-top" id="panel-de">
+    <header>
+      <div class="lang-group">
+        <span class="dot dot-de"></span>
+        <span class="lang">Deutsch</span>
+      </div>
+      <span class="badge" id="voice-de"><span class="badge-dot"></span><span class="badge-text">Stimmklon · 8s sprechen</span></span>
+    </header>
+    <div class="log" id="log-de" data-empty="Sprechen Sie ganz natürlich — die Übersetzung erscheint hier in Echtzeit."></div>
   </section>
 
-  <div class="controls">
-    <button id="start">Start</button>
-    <button id="reset" disabled>Reset voices</button>
-    <label><input type="checkbox" id="halfduplex" checked> mute mic while speaking</label>
-    <span id="status">idle</span>
-    <span id="lag"></span>
+  <div class="controls" role="region" aria-label="Interpreter controls">
+    <div class="ctrl-main">
+      <button id="start" class="primary">
+        <span class="mic-dot" id="mic-dot"></span>
+        <span id="start-label">Start</span>
+      </button>
+      <div class="status-pill" id="status-pill">
+        <span class="stage-dot" id="stage-dot"></span>
+        <span id="status">Ready</span>
+        <span id="lag"></span>
+      </div>
+    </div>
+    <div class="ctrl-secondary">
+      <label class="chip" title="Phone owner language (voice clone saved on device; guest stays in RAM only)">
+        <span>Owner</span>
+        <select id="owner" disabled>
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+        </select>
+      </label>
+      <button id="tabletop" class="ghost" type="button" aria-pressed="false" title="Rotate top panel 180° for across-the-table conversation">180° Tabletop</button>
+      <label class="chip toggle" title="Mute mic input while translated speech plays">
+        <input type="checkbox" id="halfduplex" checked>
+        <span>Echo guard</span>
+      </label>
+      <button id="reset" class="ghost" type="button" disabled>Reset guest</button>
+      <button id="forget" class="ghost" type="button" disabled>Forget owner</button>
+      <a class="dash" href="/dashboard.html" target="_blank" rel="noopener">Metrics ↗</a>
+    </div>
   </div>
 
-  <section class="panel" id="panel-de">
-    <header><span class="lang">Deutsch</span><span class="badge" id="voice-de">Stimme: Standard</span></header>
-    <div class="log" id="log-de"></div>
+  <section class="panel slot-bottom" id="panel-en">
+    <header>
+      <div class="lang-group">
+        <span class="dot dot-en"></span>
+        <span class="lang">English</span>
+      </div>
+      <span class="badge" id="voice-en"><span class="badge-dot"></span><span class="badge-text">Voice clone · speak 8s</span></span>
+    </header>
+    <div class="log" id="log-en" data-empty="Speak naturally — translations appear here in real time, spoken in each speaker’s cloned voice."></div>
   </section>
 
   <script src="app.js"></script>

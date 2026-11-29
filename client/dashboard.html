@@ -3,29 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tandem · latency</title>
+<meta name="theme-color" content="#090d16">
+<title>Tandem · Latency</title>
 <style>
-  body { margin: 0; padding: 24px; font: 15px/1.45 system-ui, -apple-system, sans-serif; background: #0f1115; color: #e8eaf0; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  p.sub { margin: 0 0 20px; color: #8b93a7; font-size: 13px; }
-  .tiles { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-  .tile { background: #1b1e26; border-radius: 12px; padding: 14px 18px; min-width: 150px; }
-  .tile .v { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .tile .k { font-size: 12px; color: #8b93a7; text-transform: uppercase; letter-spacing: .06em; }
-  h2 { font-size: 14px; color: #8b93a7; text-transform: uppercase; letter-spacing: .06em; margin: 24px 0 8px; }
+  :root {
+    --bg: #090d16;
+    --surface: rgba(17, 23, 36, 0.8);
+    --border: rgba(148, 163, 184, 0.13);
+    --text: #eef2f6;
+    --muted: #8b95a7;
+    --accent: #93c5fd;
+    --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 24px;
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    background: radial-gradient(60% 35% at 50% 0%, rgba(96, 165, 250, 0.08), transparent 70%), var(--bg);
+    color: var(--text); max-width: 960px; margin-inline: auto;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+  p.sub { margin: 0 0 22px; color: var(--muted); font-size: 13px; }
+  .back {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+  }
+  .back:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.28); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 26px; }
+  .tile {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 18px;
+  }
+  .tile .v { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .tile .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  h2 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 26px 0 8px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow-x: auto;
+  }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #23262f; }
-  th { color: #8b93a7; font-weight: 500; font-size: 12px; }
-  .wait { color: #fbbf24; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .wait { color: var(--amber); font-weight: 600; font-size: 12px; }
 </style>
 </head>
 <body>
-  <h1>Tandem: live latency</h1>
-  <p class="sub">Stored in ClickHouse (chDB, embedded, offline). Lag = speaker pause → first translated audio. Refreshes every 2 s.</p>
+  <div class="top">
+    <div>
+      <h1>Tandem · Live Latency</h1>
+      <p class="sub">Stored locally in ClickHouse (chDB, offline). Lag = speaker pause → first translated audio. Refreshes every 2 s.</p>
+    </div>
+    <a class="back" href="/">← Back to interpreter</a>
+  </div>
   <div class="tiles" id="tiles"></div>
-  <h2>By model</h2><table id="by_model"></table>
-  <h2>By direction</h2><table id="by_direction"></table>
-  <h2>Recent chunks</h2><table id="recent"></table>
+  <h2>By model</h2><div class="card"><table id="by_model"></table></div>
+  <h2>By direction</h2><div class="card"><table id="by_direction"></table></div>
+  <h2>Recent chunks</h2><div class="card"><table id="recent"></table></div>
 <script>
 const COLS = {
   by_model: [["mt_model", "Model"], ["tts_backend", "Voice"], ["spoken", "Spoken"], ["wait_pct", "<WAIT> %"],
@@ -49,7 +85,7 @@ async function refresh() {
     if (!d.enabled) { document.querySelector(".sub").textContent = "Metrics disabled on this server."; return; }
     const m = d.by_model[0] || {};
     document.getElementById("tiles").innerHTML = [
-      ["Lag p50", m.lag_p50, "ms"], ["Lag p95", m.lag_p95, "ms"], ["Chunks spoken", m.spoken, ""], ["Held (<WAIT>)", m.wait_pct, "%"],
+      ["Lag p50", m.lag_p50, " ms"], ["Lag p95", m.lag_p95, " ms"], ["Chunks spoken", m.spoken, ""], ["Held (<WAIT>)", m.wait_pct, "%"],
     ].map(([k, v, u]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v ?? "–"}${v != null ? u : ""}</div></div>`).join("");
     for (const id of Object.keys(COLS)) table(id, d[id] || []);
   } catch (e) { console.error(e); }

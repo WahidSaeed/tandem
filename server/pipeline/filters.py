@@ -3,8 +3,11 @@ import re
 # Whisper likes to invent these on short / quiet chunks.
 HALLUCINATIONS = (
     "untertitel", "vielen dank fürs zuschauen", "thanks for watching", "subtitles by",
-    "amara.org", "copyright",
+    "amara.org", "copyright", "blank_audio",
 )
+
+_NON_SPEECH = re.compile(r"^[\s\[\]()*♪.…,!?\-–—]+$")
+_TAG_ONLY = re.compile(r"^\s*[\[(][^\]\)]+[\])]\s*$")
 
 _DE = {"der", "die", "das", "und", "ich", "sie", "ist", "nicht", "ein", "eine", "mit", "zu", "wir",
        "du", "es", "ja", "ob", "dass", "auf", "für", "im", "mein", "haben", "habe", "können"}
@@ -13,7 +16,10 @@ _EN = {"the", "and", "i", "you", "is", "not", "a", "to", "we", "it", "with", "ye
 
 
 def is_hallucination(text: str) -> bool:
-    return any(h in text.lower() for h in HALLUCINATIONS)
+    s = text.strip()
+    if not s or _NON_SPEECH.match(s) or _TAG_ONLY.match(s):
+        return True
+    return any(h in s.lower() for h in HALLUCINATIONS)
 
 
 def guess_lang(text: str) -> str:

@@ -41,30 +41,11 @@ class Models:
 
 
 def load_models() -> Models:
+    from pipeline.backends import build_asr, build_tts
     from pipeline.mt import MT
-    log.info("ASR backend: %s", settings.asr_backend)
-    if settings.asr_backend == "whispercpp":
-        from pipeline.asr_cpp import WhisperCppASR
-        asr = WhisperCppASR(settings)
-    else:
-        from pipeline.asr import ASR
-        asr = ASR(settings)
+    asr = build_asr(settings)
     mt = MT(settings)
-    tts = None
-    if settings.tts_enabled:
-        log.info("TTS backend: %s", settings.tts_backend)
-        if settings.tts_backend == "piper":
-            from pipeline.tts_piper import PiperTTS
-            tts = PiperTTS(settings)
-        elif settings.tts_backend == "pocket":
-            from pipeline.tts_pocket import PocketTTS
-            tts = PocketTTS(settings)
-        elif settings.tts_backend == "phonon":
-            from pipeline.tts_phonon import PhononTTS
-            tts = PhononTTS(settings)
-        else:
-            from pipeline.tts import TTSEngine
-            tts = TTSEngine(settings)
+    tts = build_tts(settings)
     warm_up(asr, mt, tts)
     metrics = None
     try:
@@ -113,7 +94,15 @@ if ZEN:
 
 @app.get("/health")
 def health():
-    return {"ok": True, "mt_model": settings.mt_model, "tts": settings.tts_enabled, "aikido_zen": ZEN}
+    tts = getattr(getattr(app.state, "models", None), "tts", None)
+    return {
+        "ok": True,
+        "mt_model": settings.mt_model,
+        "tts": settings.tts_enabled,
+        "tts_backend": settings.tts_backend if settings.tts_enabled else "none",
+        "voice_cloning": bool(getattr(tts, "supports_cloning", False)),
+        "aikido_zen": ZEN,
+    }
 
 
 @app.get("/api/metrics")
